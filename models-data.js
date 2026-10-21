@@ -62,6 +62,20 @@ window.MODEL_CATALOG = {
     ],
     "wedding-web": [
         {
+            name: "Modelo Navy Blue",
+            image: "/wedding/web/Modelo-11/media/NB1.png",
+            gallery: [
+                "/wedding/web/Modelo-11/media/NB1.png",
+                "/wedding/web/Modelo-11/media/NB2.png",
+                "/wedding/web/Modelo-11/media/NB3.png"
+            ],
+            theme: "royal",
+            format: "Web",
+            price: 699,
+            demo: "https://modelonavyblue.thetwodesign.com/?id=1",
+            buy: "/wedding/web/Modelo-11/modelo-navy-blue.html"
+        },
+        {
             name: "Modelo Terracota",
             image: "/wedding/web/Modelo-10/media/T1.png",
             gallery: [

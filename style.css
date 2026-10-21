@@ -352,7 +352,7 @@ body {
     max-width: 1100px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 24px;
 }
 .featured-slide {
@@ -444,7 +444,7 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
 }
 .package-card {
@@ -637,6 +637,12 @@ body {
     text-align: center;
     width: 100%;
 }
+.testimonials-wrapper[data-testimonials-carousel] .testimonial {
+    display: none;
+}
+.testimonials-wrapper[data-testimonials-carousel] .testimonial.active {
+    display: block;
+}
 .testimonial-google {
     text-align: left;
     border-radius: 20px;
@@ -754,6 +760,7 @@ body {
     border-radius: 50%;
     border: none;
     background: #d2c7c1;
+    cursor: pointer;
 }
 .testimonial-dot.active {
     background: var(--cafecito);
@@ -1427,7 +1434,7 @@ button:hover {
         font-size: 16px;
     }
     .feature h1 {
-        font-size: 22px;
+        font-size: 18px;
         line-height: 1.15;
     }
     .feature {

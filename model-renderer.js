@@ -1,10 +1,26 @@
-function renderModelCards() {
+async function renderModelCards() {
     const container = document.querySelector(".product-container[data-model-group]");
-    if (!container || !window.MODEL_CATALOG) return;
+    if (!container) return;
 
     const groupKey = container.getAttribute("data-model-group");
     const cardMode = container.getAttribute("data-card-mode");
-    const items = window.MODEL_CATALOG[groupKey] || [];
+    const localItems = window.MODEL_CATALOG ? (window.MODEL_CATALOG[groupKey] || []) : [];
+    let items = localItems;
+
+    // Renderiza el catalogo local de inmediato; una consulta remota lenta no
+    // debe dejar vacias las paginas de modelos.
+    if (!localItems.length && window.TwoDesignSupabase && window.TwoDesignSupabase.isReady) {
+        try {
+            const remoteItems = await window.TwoDesignSupabase.getVisibleModelsByGroup(groupKey);
+            if (remoteItems.length) {
+                items = remoteItems.map(normalizeRemoteModel);
+            }
+        } catch (error) {
+            console.error(`No se pudieron cargar los modelos de ${groupKey} desde Supabase.`, error);
+            // El catálogo local debe seguir funcionando aunque Supabase no responda.
+            items = localItems;
+        }
+    }
 
     if (!items.length) {
         container.innerHTML = "<p class='empty-models'>Pronto agregaremos modelos en esta categoria.</p>";
@@ -137,4 +153,26 @@ function initCardBuyButtons(container) {
     });
 }
 
-document.addEventListener("DOMContentLoaded", renderModelCards);
+function startModelRenderer() {
+    renderModelCards().catch((error) => {
+        console.error("No se pudieron renderizar los modelos.", error);
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startModelRenderer);
+} else {
+    startModelRenderer();
+}
+
+function normalizeRemoteModel(item) {
+    return {
+        name: item.name,
+        image: item.cover_image_url,
+        gallery: Array.isArray(item.gallery) ? item.gallery : [],
+        price: item.price,
+        demo: item.demo_url,
+        buy: item.buy_url,
+        theme: "classic"
+    };
+}

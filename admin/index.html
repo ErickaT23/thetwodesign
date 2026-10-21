@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Two Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+    <main class="admin-shell">
+        <section class="admin-auth-card" id="login-view">
+            <p class="admin-eyebrow">Two Design Admin</p>
+            <h1>Acceso al admin</h1>
+            <p class="admin-copy">Inicia sesion para administrar banners, modelos y testimonios sin tocar el codigo del sitio.</p>
+            <form id="login-form" class="admin-form admin-login-form">
+                <label>
+                    Correo
+                    <input type="email" name="email" value="hello@thetwodesign.com" required>
+                </label>
+                <label>
+                    Contrasena
+                    <input type="password" name="password" required>
+                </label>
+                <button type="submit" class="admin-btn">Entrar</button>
+            </form>
+            <p id="login-status" class="admin-status" aria-live="polite"></p>
+        </section>
+
+        <section class="admin-app hidden" id="app-view">
+            <header class="admin-header">
+                <div>
+                    <p class="admin-eyebrow">Two Design Admin</p>
+                    <h1>Contenido editable</h1>
+                    <p class="admin-copy">Administrar banners, modelos web y testimonios desde un solo panel.</p>
+                </div>
+                <div class="admin-header-actions">
+                    <p id="session-email" class="admin-session"></p>
+                    <button type="button" id="logout-button" class="admin-btn admin-btn-secondary">Cerrar sesion</button>
+                </div>
+            </header>
+
+            <section class="admin-grid">
+                <article class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Banner</h2>
+                        <button type="button" id="reset-banner-form-button" class="admin-btn admin-btn-secondary">Limpiar</button>
+                    </div>
+                    <form id="banner-form" class="admin-form">
+                        <input type="hidden" name="id">
+                        <label>
+                            Titulo
+                            <input type="text" name="title" required>
+                        </label>
+                        <label>
+                            Mensaje
+                            <textarea name="message" rows="4" required></textarea>
+                        </label>
+                        <div class="admin-two-columns">
+                            <label>
+                                Texto del boton
+                                <input type="text" name="button_text" required>
+                            </label>
+                            <label>
+                                Orden
+                                <input type="number" name="sort_order" min="0" value="0" required>
+                            </label>
+                        </div>
+                        <label>
+                            Link del boton
+                            <input type="url" name="button_url" placeholder="https://..." required>
+                        </label>
+                        <div class="admin-two-columns">
+                            <label>
+                                Mostrar desde
+                                <input type="datetime-local" name="start_at">
+                            </label>
+                            <label>
+                                Mostrar hasta
+                                <input type="datetime-local" name="end_at">
+                            </label>
+                        </div>
+                        <label class="admin-checkbox">
+                            <input type="checkbox" name="visible" checked>
+                            Visible en el sitio
+                        </label>
+                        <button type="submit" class="admin-btn">Guardar banner</button>
+                    </form>
+                    <p id="banner-form-status" class="admin-status" aria-live="polite"></p>
+                </article>
+
+                <article class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Banners actuales</h2>
+                        <button type="button" id="refresh-banners-button" class="admin-btn admin-btn-secondary">Actualizar</button>
+                    </div>
+                    <div id="banners-list" class="admin-list"></div>
+                </article>
+
+                <article class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Modelo web</h2>
+                        <div class="admin-inline-actions">
+                            <button type="button" id="import-models-button" class="admin-btn admin-btn-secondary">Importar actuales</button>
+                            <button type="button" id="reset-model-form-button" class="admin-btn admin-btn-secondary">Limpiar</button>
+                        </div>
+                    </div>
+                    <form id="model-form" class="admin-form">
+                        <input type="hidden" name="id">
+                        <label>
+                            Nombre
+                            <input type="text" name="name" required>
+                        </label>
+                        <div class="admin-two-columns">
+                            <label>
+                                Tipo de evento
+                                <select name="event_type" required>
+                                    <option value="wedding">Boda</option>
+                                    <option value="quinceanera">XV</option>
+                                    <option value="celebraciones">Celebracion</option>
+                                </select>
+                            </label>
+                            <label>
+                                Formato
+                                <input type="hidden" name="format_type" value="web">
+                                <input type="text" value="web" readonly>
+                            </label>
+                        </div>
+                        <div class="admin-two-columns">
+                            <label>
+                                Precio
+                                <input type="number" name="price" min="0" step="0.01">
+                            </label>
+                            <label>
+                                Orden
+                                <input type="number" name="sort_order" min="0" value="0" required>
+                            </label>
+                        </div>
+                        <label>
+                            Subir portada
+                            <input type="file" name="cover_image_file" accept="image/*">
+                        </label>
+                        <label>
+                            Subir imagenes de galeria
+                            <input type="file" name="gallery_files" accept="image/*" multiple>
+                        </label>
+                        <label>
+                            URL demo
+                            <input type="text" name="demo_url" placeholder="https://... o /ruta/local.html">
+                        </label>
+                        <label>
+                            URL compra
+                            <input type="text" name="buy_url" placeholder="Pagina que se abre al comprar este modelo." required>
+                        </label>
+                        <div class="admin-two-columns">
+                            <label class="admin-checkbox">
+                                <input type="checkbox" name="visible" checked>
+                                Visible en el sitio
+                            </label>
+                            <label class="admin-checkbox">
+                                <input type="checkbox" name="featured_home">
+                                Destacado en home
+                            </label>
+                        </div>
+                        <button type="submit" class="admin-btn">Guardar modelo</button>
+                    </form>
+                    <p id="model-form-status" class="admin-status" aria-live="polite"></p>
+                </article>
+
+                <article class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Modelos actuales</h2>
+                        <button type="button" id="refresh-models-button" class="admin-btn admin-btn-secondary">Actualizar</button>
+                    </div>
+                    <div id="models-list" class="admin-list"></div>
+                </article>
+
+                <article class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Nuevo review</h2>
+                        <button type="button" id="reset-form-button" class="admin-btn admin-btn-secondary">Limpiar</button>
+                    </div>
+                    <form id="review-form" class="admin-form">
+                        <input type="hidden" name="id">
+                        <label>
+                            Nombre
+                            <input type="text" name="name" required>
+                        </label>
+                        <div class="admin-two-columns">
+                            <label>
+                                Inicial
+                                <input type="text" name="initial" maxlength="1" required>
+                            </label>
+                            <label>
+                                Orden
+                                <input type="number" name="sort_order" min="0" value="0" required>
+                            </label>
+                        </div>
+                        <div class="admin-two-columns">
+                            <label>
+                                Estrellas
+                                <input type="number" name="rating" min="1" max="5" value="5" required>
+                            </label>
+                            <label class="admin-checkbox">
+                                <input type="checkbox" name="visible" checked>
+                                Visible en el sitio
+                            </label>
+                        </div>
+                        <label>
+                            Link de la resena original
+                            <input type="url" name="source_url" placeholder="https://...">
+                        </label>
+                        <label>
+                            Texto del review
+                            <textarea name="review_text" rows="6" required></textarea>
+                        </label>
+                        <button type="submit" class="admin-btn">Guardar review</button>
+                    </form>
+                    <p id="review-form-status" class="admin-status" aria-live="polite"></p>
+                </article>
+
+                <article class="admin-panel">
+                    <div class="admin-panel-header">
+                        <h2>Reviews actuales</h2>
+                        <button type="button" id="refresh-button" class="admin-btn admin-btn-secondary">Actualizar</button>
+                    </div>
+                    <div id="reviews-list" class="admin-list"></div>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-config.js"></script>
+    <script src="/supabase-client.js"></script>
+    <script src="/models-data.js"></script>
+    <script src="/admin/admin.js"></script>
+</body>
+</html>

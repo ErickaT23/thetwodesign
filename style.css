@@ -969,6 +969,9 @@ body {
 .promo-popup-overlay.active {
     display: flex;
 }
+#promo-popup {
+    display: none !important;
+}
 .promo-popup {
     width: min(100%, 560px);
     background:

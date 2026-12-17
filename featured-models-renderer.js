@@ -1,37 +1,28 @@
 document.addEventListener("DOMContentLoaded", async function () {
     const featuredRoot = document.querySelector("[data-featured-models-root]");
-    const supabaseApi = window.TwoDesignSupabase;
 
-    if (!featuredRoot || !supabaseApi || !supabaseApi.isReady) return;
+    if (!featuredRoot) return;
 
-    try {
-        const models = await supabaseApi.getFeaturedModels();
-        if (!models.length) return;
+    const catalog = window.MODEL_CATALOG || {};
+    const groups = {
+        wedding: toFeaturedItems(catalog["wedding-web"]),
+        quinceanera: toFeaturedItems(catalog["quinceanera-web"]),
+        celebraciones: toFeaturedItems(catalog["celebraciones-web"])
+    };
 
-        const groups = {
-            wedding: models.filter((item) => item.event_type === "wedding"),
-            quinceanera: models.filter((item) => item.event_type === "quinceanera"),
-            celebraciones: models.filter((item) => item.event_type === "celebraciones")
-        };
+    featuredRoot.innerHTML = `
+        <h3 data-aos="fade-up">Modelos destacados</h3>
+        ${renderFeaturedSection("Boda", "wedding", groups.wedding, false)}
+        ${renderFeaturedSection("XV", "quinceanera", groups.quinceanera, true)}
+        ${renderFeaturedSection("Celebracion", "celebraciones", groups.celebraciones, false)}
+    `;
 
-        if (!groups.wedding.length && !groups.quinceanera.length && !groups.celebraciones.length) return;
+    if (typeof window.initFeaturedCarousels === "function") {
+        window.initFeaturedCarousels(featuredRoot);
+    }
 
-        featuredRoot.innerHTML = `
-            <h3 data-aos="fade-up">Modelos destacados</h3>
-            ${renderFeaturedSection("Boda", "wedding", groups.wedding, false)}
-            ${renderFeaturedSection("XV", "quinceanera", groups.quinceanera, true)}
-            ${renderFeaturedSection("Celebracion", "celebraciones", groups.celebraciones, false)}
-        `;
-
-        if (typeof window.initFeaturedCarousels === "function") {
-            window.initFeaturedCarousels(featuredRoot);
-        }
-
-        if (window.AOS && typeof window.AOS.refresh === "function") {
-            window.AOS.refresh();
-        }
-    } catch (error) {
-        console.error("No se pudieron cargar los modelos destacados desde Supabase.", error);
+    if (window.AOS && typeof window.AOS.refresh === "function") {
+        window.AOS.refresh();
     }
 });
 
@@ -49,6 +40,14 @@ function renderFeaturedSection(title, eventType, items, isXV) {
                 ${slides.length > 1 ? `<div class="featured-dots" aria-label="Navegacion de modelos destacados ${label}">${slides.map((_, index) => `<button class="featured-dot${index === 0 ? " active" : ""}" type="button" aria-label="Ver modelos de ${label} ${index + 1}"></button>`).join("")}</div>` : ""}
             </div>
         </div>`;
+}
+
+function toFeaturedItems(items = []) {
+    return items.slice(0, 5).map((item) => ({
+        name: item.name,
+        cover_image_url: item.image,
+        demo_url: item.demo
+    }));
 }
 
 function renderFeaturedCard(item, sectionTitle, isXV) {

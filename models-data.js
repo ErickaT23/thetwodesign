@@ -62,6 +62,34 @@ window.MODEL_CATALOG = {
     ],
     "wedding-web": [
         {
+            name: "Modelo Atitlan Dolce Vita",
+            image: "/wedding/web/Modelo-13/media/AD1.png",
+            gallery: [
+                "/wedding/web/Modelo-13/media/AD1.png",
+                "/wedding/web/Modelo-13/media/AD2.png",
+                "/wedding/web/Modelo-13/media/AD3.png"
+            ],
+            theme: "floral",
+            format: "Web",
+            price: 699,
+            demo: "https://modeloatitlandolcevita.thetwodesign.com/?id=1",
+            buy: "/wedding/web/Modelo-13/modelo-atitlan-dolce-vita.html"
+        },
+        {
+            name: "Modelo Antigua Bordada",
+            image: "/wedding/web/Modelo-12/media/AB1.png",
+            gallery: [
+                "/wedding/web/Modelo-12/media/AB1.png",
+                "/wedding/web/Modelo-12/media/AB2.png",
+                "/wedding/web/Modelo-12/media/AB3.png"
+            ],
+            theme: "floral",
+            format: "Web",
+            price: 699,
+            demo: "https://modeloantiguabordada.thetwodesign.com/?id=1",
+            buy: "/wedding/web/Modelo-12/modelo-antigua-bordada.html"
+        },
+        {
             name: "Modelo Navy Blue",
             image: "/wedding/web/Modelo-11/media/NB1.png",
             gallery: [

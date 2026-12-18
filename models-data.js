@@ -62,6 +62,20 @@ window.MODEL_CATALOG = {
     ],
     "wedding-web": [
         {
+            name: "Modelo Orquídea",
+            image: "/wedding/web/Modelo-14/media/OR1.png",
+            gallery: [
+                "/wedding/web/Modelo-14/media/OR1.png",
+                "/wedding/web/Modelo-14/media/OR2.png",
+                "/wedding/web/Modelo-14/media/OR3.png"
+            ],
+            theme: "floral",
+            format: "Web",
+            price: 699,
+            demo: "https://modeloorquidea.thetwodesign.com/?id=1",
+            buy: "/wedding/web/Modelo-14/modelo-atitlan-dolce-vita.html"
+        },
+        {
             name: "Modelo Atitlan Dolce Vita",
             image: "/wedding/web/Modelo-13/media/AD1.png",
             gallery: [
@@ -277,6 +291,42 @@ window.MODEL_CATALOG = {
         }
     ],
     "quinceanera-web": [
+        {
+            name: "Modelo Castillo de Cristal",
+            image: "/quinceanera/web/Modelo-15/media/CC1.png",
+            gallery: [
+                "/quinceanera/web/Modelo-15/media/CC1.png",
+                "/quinceanera/web/Modelo-15/media/CC2.png",
+                "/quinceanera/web/Modelo-15/media/CC3.png"
+            ],
+            price: 699,
+            demo: "https://modelocastillodecristal.thetwodesign.com/?id=1",
+            buy: "/quinceanera/web/Modelo-15/modelo-pop-star.html"
+        },
+        {
+            name: "Modelo Reina de Corazones",
+            image: "/quinceanera/web/Modelo-16/media/P1.png",
+            gallery: [
+                "/quinceanera/web/Modelo-16/media/P1.png",
+                "/quinceanera/web/Modelo-16/media/P2.png",
+                "/quinceanera/web/Modelo-16/media/P3.png"
+            ],
+            price: 699,
+            demo: "https://modeloreinadecorazones.thetwodesign.com/?id=1",
+            buy: "/quinceanera/web/Modelo-16/modelo-pop-star.html"
+        },
+        {
+            name: "Modelo Bridgerton",
+            image: "/quinceanera/web/Modelo-17/media/BR1.png",
+            gallery: [
+                "/quinceanera/web/Modelo-17/media/BR1.png",
+                "/quinceanera/web/Modelo-17/media/BR2.png",
+                "/quinceanera/web/Modelo-17/media/BR3.png"
+            ],
+            price: 699,
+            demo: "https://modelobridgerton.thetwodesign.com/?id=1",
+            buy: "/quinceanera/web/Modelo-17/modelo-pop-star.html"
+        },
         {
             name: "Modelo Pop Star",
             image: "/quinceanera/web/Modelo-14/media/P1.png",
